@@ -5,7 +5,7 @@ Não há caminho provisório, draft ou unpublished: `/produtos` lê esse JSON.
 A vitrine lista **somente** os SKUs da loja Mater Domus no Seller Central
 (`A20TN3HCSY6KZV`). Não invente produto, ASIN, estoque ou combinação.
 
-Última curadoria Seller Central: **2026-11-23** (~09:52 BRT).
+Última curadoria Seller Central: **2026-11-30** (~09:55 BRT).
 Metadados: `wwwroot/data/catalog-meta.json`.
 No `products.json`, todos os itens com `comingSoon: false` vêm primeiro; Em breve
 fica depois. Dentro de cada grupo a ordem relativa anterior é mantida.
@@ -16,13 +16,13 @@ Liberar **Comprar na Amazon** somente quando o listing está buyable
 (FBA Available > 0). Listing **Active com Available = 0** continua **Em breve**
 — não é estoque. Não invente quantidade.
 
-| Amazon title | ASIN | SKU Seller | Seller 2026-11-23 | Site |
+| Amazon title | ASIN | SKU Seller | Seller 2026-11-30 | Site |
 |---|---|---|---|---|
-| Ou Dispenser Quadrado 1L Branco Linha Flow | `B0GKPPS5YH` | MD-OU-0001 | FBA Available 25 | `comingSoon=false`, `amazonUrl` com `?m=A20TN3HCSY6KZV` |
-| Ou Rodo Multiuso Bege Linha Flow | `B0CZTTVLWK` | MD-OU-B0CZTTVLWK | FBA Available 7 | `comingSoon=false`, `amazonUrl` com `?m=A20TN3HCSY6KZV` |
+| Ou Dispenser Quadrado 1L Branco Linha Flow | `B0GKPPS5YH` | MD-OU-0001 | FBA Available 26 | `comingSoon=false`, `amazonUrl` com `?m=A20TN3HCSY6KZV` |
+| Ou Rodo Multiuso Bege Linha Flow | `B0CZTTVLWK` | MD-OU-B0CZTTVLWK | FBA Available 2 | `comingSoon=false`, `amazonUrl` com `?m=A20TN3HCSY6KZV` |
 | Ou Escova de limpeza multiuso Bege Linha Flow | `B0CZTTRFQR` | MD-OU-96039000 | FBA Available 48 | `comingSoon=false`, `amazonUrl` com `?m=A20TN3HCSY6KZV` |
-| Ou Dispenser Quadrado 1,5L Branco Linha Flow | `B0GKPZMCYZ` | MD-OU-B0GKPZMCYZ | FBA Available 12 | `comingSoon=false`, `amazonUrl` com `?m=A20TN3HCSY6KZV` |
-| Ou Borrifador Multiuso 500ml Bege Linha Flow | `B0CZTTSHB7` | MD-OU-BFM600BGF | FBA Available 2 | `comingSoon=false`, `amazonUrl` com `?m=A20TN3HCSY6KZV`. Preço publicado permanece R$ 29,74 |
+| Ou Borrifador Multiuso 500ml Bege Linha Flow | `B0CZTTSHB7` | MD-OU-BFM600BGF | FBA Available 5 | `comingSoon=false`, `amazonUrl` com `?m=A20TN3HCSY6KZV`. Preço publicado permanece R$ 29,74 |
+| Ou Dispenser Quadrado 1,5L Branco Linha Flow | `B0GKPZMCYZ` | MD-OU-B0GKPZMCYZ | FBA Available 0 (on-hand 0, reserved 7, unfulfillable 1) | Em breve, `amazonUrl` vazia. Preço publicado permanece R$ 36,00 |
 | Ou Rodo Bege Linha Flow | `B0F8PWY3M5` | 6L-N5BY-LSRC | FBA Available 0 | Em breve, `amazonUrl` vazia |
 | Ou Pano para Chão de Microfibra Chumbo Linha Flow | `B0FXBN7SCB` | 2L-J74H-R1IC | FBA Available 0 | Em breve, `amazonUrl` vazia |
 | Ou Kit 3 Panos Microfibra Multiuso Mesclado Linha Flow | `B0G634V2NB` | MD-OU-PMW100MESC | FBA Available 0 | Em breve, `amazonUrl` vazia |
@@ -34,11 +34,13 @@ kit borrifador + panos.
 
 Merchant URL dos itens buyable (`Available > 0`):
 `https://www.amazon.com.br/dp/{ASIN}?m=A20TN3HCSY6KZV`
-(`B0GKPPS5YH`, `B0CZTTVLWK`, `B0CZTTRFQR`, `B0GKPZMCYZ`, `B0CZTTSHB7`). Os três SKUs sem ASIN continuam Em breve.
-Nesta leitura `B0CZTTSHB7` voltou a Available 2. `B0GKPPS5YH` está com Available 25,
-`B0GKPZMCYZ` com Available 12, `B0CZTTRFQR` com Available 48 e `B0CZTTVLWK` com Available 7.
-Os demais ASINs seguem Em breve. A ordem dentro de cada grupo é a relativa
-anterior. O borrifador 500 ml já estava logo após o grupo comprável, então a posição no JSON não muda.
+(`B0GKPPS5YH`, `B0CZTTVLWK`, `B0CZTTRFQR`, `B0CZTTSHB7`). Os três SKUs sem ASIN continuam Em breve.
+Nesta leitura `B0GKPZMCYZ` ficou com Available 0 (on-hand 0, reserved 7, unfulfillable 1)
+e voltou a Em breve. `B0GKPPS5YH` está com Available 26, `B0CZTTSHB7` com Available 5,
+`B0CZTTRFQR` com Available 48 e `B0CZTTVLWK` com Available 2.
+Os demais ASINs seguem Em breve. A ordem relativa dos itens que continuam compráveis
+não muda. `B0GKPZMCYZ` passa para o início do grupo Em breve; os outros Em breve
+mantêm a ordem relativa anterior.
 
 ## Quando o estoque NorthLog / Amazon voltar
 
@@ -105,10 +107,10 @@ permanece.
 ## Preços de itens "Em breve"
 
 Os preços dos itens em reposição são **preços de referência da Ou** (fabricante),
-não preços vivos da Amazon. A sincronização de 2026-11-23 (~09:52 BRT) não altera
-preço. Os cinco listings buyable mantêm o valor já publicado em `products.json`:
-`B0GKPPS5YH` R$ 39,50, `B0CZTTVLWK` R$ 18,20, `B0CZTTRFQR` R$ 19,90,
-`B0GKPZMCYZ` R$ 36,00 e `B0CZTTSHB7` R$ 29,74.
-O organizador branco (`B0GKQ4VVPQ`, R$ 58,49) e o organizador bege
-(`B0GKPQ99R8`, R$ 56,69) continuam Em breve com FBA Available 0; o preço publicado
-não muda.
+não preços vivos da Amazon. A sincronização de 2026-11-30 (~09:55 BRT) não altera
+preço. Os quatro listings buyable mantêm o valor já publicado em `products.json`:
+`B0GKPPS5YH` R$ 39,50, `B0CZTTVLWK` R$ 18,20, `B0CZTTRFQR` R$ 19,90
+e `B0CZTTSHB7` R$ 29,74.
+O dispenser 1,5L (`B0GKPZMCYZ`, R$ 36,00), o organizador branco (`B0GKQ4VVPQ`, R$ 58,49)
+e o organizador bege (`B0GKPQ99R8`, R$ 56,69) estão Em breve com FBA Available 0;
+o preço publicado não muda.
