@@ -62,7 +62,6 @@ public class ProductPageTests
     {
         var pages = PagesById();
         var oneLiter = pages[Dispenser1L];
-        var oneAndHalf = pages[Dispenser15L];
 
         AssertDispenser(
             oneLiter.Html,
@@ -74,22 +73,33 @@ public class ProductPageTests
             image: "images/products/dispenser-flow-quadrado-branco-001-ambiente-v2-1.webp",
             canonical: oneLiter.CanonicalUrl);
 
-        // FBA Available 6 em 2026-11-04: o 1,5L volta a Em estoque. Preço permanece R$ 36,00.
-        AssertDispenser(
-            oneAndHalf.Html,
-            title: "Ou Dispenser Quadrado 1,5L Branco Linha Flow",
-            priceLabel: "R$ 36,00",
-            priceAmount: "36.00",
-            sku: "MD-OU-B0GKPZMCYZ",
-            asin: "B0GKPZMCYZ",
-            image: "images/products/dispenser-quadrado-1-5l-branco-b0gkpzmcyz-ambiente-v2-1.webp",
-            canonical: oneAndHalf.CanonicalUrl);
-
         var css = ReadRepo("wwwroot", "css", "produtos.css");
         var productCss = css[css.IndexOf(".product-page__photo", StringComparison.Ordinal)..];
         Assert.Contains("object-fit: contain", productCss);
         Assert.DoesNotContain("object-fit: cover", productCss);
         Assert.DoesNotContain("overflow: hidden", productCss);
+    }
+
+    [Fact]
+    public void Dispenser15L_IsComingSoonAtPublishedPrice()
+    {
+        var page = PagesById()[Dispenser15L];
+        var html = page.Html;
+        // FBA Available 0 em 2026-11-30 (on-hand 0, reserved 7, unfulfillable 1).
+        // Preço publicado permanece R$ 36,00. SKU de Seller Central permanece.
+        Assert.Contains("<h1>Ou Dispenser Quadrado 1,5L Branco Linha Flow</h1>", html);
+        Assert.Contains("R$ 36,00", html);
+        Assert.Contains("data-price=\"36.00\"", html);
+        Assert.Contains("property=\"product:price:amount\" content=\"36.00\"", html);
+        Assert.Contains("SKU: <strong>MD-OU-B0GKPZMCYZ</strong>", html);
+        Assert.Contains("ASIN: <strong>B0GKPZMCYZ</strong>", html);
+        Assert.Contains("property=\"product:availability\" content=\"out of stock\"", html);
+        Assert.Contains("Disponibilidade: <strong>Em breve</strong>", html);
+        Assert.Contains("https://schema.org/OutOfStock", html);
+        Assert.Contains($"\"url\": \"{page.CanonicalUrl}\"", html);
+        Assert.DoesNotContain(">Comprar na Amazon</a>", html);
+        Assert.DoesNotContain("https://www.amazon.com.br/dp/", html);
+        Assert.DoesNotContain("https://schema.org/InStock", html);
     }
 
     [Fact]
