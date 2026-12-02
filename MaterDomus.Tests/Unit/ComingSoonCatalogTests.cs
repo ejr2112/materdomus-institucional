@@ -65,8 +65,8 @@ public class ComingSoonCatalogTests
         "Ou Dispenser Quadrado 1L Branco Linha Flow",
         "Ou Rodo Multiuso Bege Linha Flow",
         "Ou Escova de limpeza multiuso Bege Linha Flow",
-        "Ou Borrifador Multiuso 500ml Bege Linha Flow",
         "Ou Dispenser Quadrado 1,5L Branco Linha Flow",
+        "Ou Borrifador Multiuso 500ml Bege Linha Flow",
         "Ou Organizador de Parede e Armário Branco Linha Flow",
         "Ou Organizador de Parede para Sacolas Bege Linha Flow",
         "Ou Rodo Bege Linha Flow",
@@ -87,13 +87,11 @@ public class ComingSoonCatalogTests
     };
 
     /// <summary>
-    /// ASINs com FBA Available = 0 no Seller Central BR em 2026-11-30 (~09:55 BRT).
-    /// Continuam Em breve. B0GKPZMCYZ entrou neste grupo nessa leitura
-    /// (Available 0; on-hand 0, reserved 7, unfulfillable 1).
+    /// ASINs com FBA Available = 0 no Seller Central BR em 2026-12-02 (~09:55 BRT).
+    /// Continuam Em breve. B0GKPZMCYZ saiu deste grupo nessa leitura (Available 1).
     /// </summary>
     private static readonly string[] UnavailableAsins =
     {
-        "B0GKPZMCYZ",
         "B0GKQ4VVPQ",
         "B0GKPQ99R8",
         "B0F8PWY3M5",
@@ -102,17 +100,17 @@ public class ComingSoonCatalogTests
     };
 
     /// <summary>
-    /// Listings com FBA Available &gt; 0 em 2026-11-30 (~09:55 BRT).
+    /// Listings com FBA Available &gt; 0 em 2026-12-02 (~09:55 BRT).
     /// O preço publicado em products.json não muda nesta sincronização.
     /// B0GKPPS5YH (R$ 39,50), B0CZTTVLWK (R$ 18,20),
-    /// B0CZTTRFQR (R$ 19,90) e B0CZTTSHB7 (R$ 29,74).
-    /// B0GKPZMCYZ (R$ 36,00) permanece no JSON, agora Em breve.
+    /// B0CZTTRFQR (R$ 19,90), B0GKPZMCYZ (R$ 36,00) e B0CZTTSHB7 (R$ 29,74).
     /// </summary>
     private static readonly (string Asin, string Id, decimal Price)[] BuyableListings =
     {
         ("B0GKPPS5YH", "dispenser-flow-quadrado-branco-001", 39.50m),
         ("B0CZTTVLWK", "rodo-multiuso-bege-b0czttvlwk", 18.20m),
         ("B0CZTTRFQR", "escova-limpeza-multiuso-bege-b0czttrfqr", 19.90m),
+        ("B0GKPZMCYZ", "dispenser-quadrado-1-5l-branco-b0gkpzmcyz", 36.00m),
         ("B0CZTTSHB7", "borrifador-500ml-bege-b0czttshb7", 29.74m)
     };
 
@@ -150,7 +148,7 @@ public class ComingSoonCatalogTests
         var products = LoadCatalog();
         var available = products.Where(ProductHelpers.ShowAmazonCta).ToList();
 
-        Assert.Equal(4, available.Count);
+        Assert.Equal(5, available.Count);
         Assert.Equal(
             BuyableListings.Select(b => b.Id).OrderBy(id => id, StringComparer.Ordinal),
             available.Select(p => p.Id).OrderBy(id => id, StringComparer.Ordinal));
@@ -163,7 +161,7 @@ public class ComingSoonCatalogTests
             Assert.Equal(listing.Price, product.Price);
         }
 
-        Assert.Equal(9, products.Count(p => p.ComingSoon));
+        Assert.Equal(8, products.Count(p => p.ComingSoon));
         foreach (var comingSoon in products.Where(p => p.ComingSoon))
         {
             Assert.True(string.IsNullOrEmpty(comingSoon.AmazonUrl),
@@ -173,7 +171,7 @@ public class ComingSoonCatalogTests
     }
 
     [Fact]
-    public void Catalog_2026_11_30_LiberatesOnlyFbaAvailableListings()
+    public void Catalog_2026_12_02_LiberatesOnlyFbaAvailableListings()
     {
         var products = LoadCatalog();
 
