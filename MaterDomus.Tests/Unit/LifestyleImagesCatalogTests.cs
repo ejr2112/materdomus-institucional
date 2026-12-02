@@ -62,20 +62,6 @@ public class LifestyleImagesCatalogTests
                     "Escova multiuso pendurada pelo laço em gancho na parede da cozinha",
                     "51d32983506b00e2cb9674f1d3a705ade603219ed8d14eda13d3e06f3f1c05cd", 83926)
             }),
-        new("B0GKPZMCYZ", "dispenser-quadrado-1-5l-branco-b0gkpzmcyz", 36.00m, false,
-            "images/products/dispenser-quadrado-1-5l-branco-b0gkpzmcyz-ambiente-v2-1.webp",
-            new[]
-            {
-                new LifestyleFile("images/products/dispenser-quadrado-1-5l-branco-b0gkpzmcyz-ambiente-v2-1.webp",
-                    "Dispenser Flow 1,5L em bancada clara de lavanderia",
-                    "6ada1ac63eb3c9d994f0d779bdcd56d1917f3c0d1b9f18f6e52066602e56a742", 93262),
-                new LifestyleFile("images/products/dispenser-quadrado-1-5l-branco-b0gkpzmcyz-ambiente-v2-2.webp",
-                    "Dispenser Flow 1,5L em prateleira de madeira na lavanderia",
-                    "5277f27055ad0e54a5250e8bde5a7fecef2c5bb28bb7d8cabb3e0cf7dec10a0a", 110016),
-                new LifestyleFile("images/products/dispenser-quadrado-1-5l-branco-b0gkpzmcyz-ambiente-v2-3.webp",
-                    "Dispenser Flow 1,5L em bancada escura acima da máquina de lavar",
-                    "92e98def6dda81f667d591f9ed25df933097f89aaca05a07bcbdf2499005d1b2", 124880)
-            }),
         new("B0CZTTSHB7", "borrifador-500ml-bege-b0czttshb7", 29.74m, false,
             "images/products/borrifador-500ml-bege-b0czttshb7-ambiente-v2-1.webp",
             new[]
@@ -89,6 +75,20 @@ public class LifestyleImagesCatalogTests
                 new LifestyleFile("images/products/borrifador-500ml-bege-b0czttshb7-ambiente-v2-3.webp",
                     "Borrifador Flow 500ml em bancada de banheiro com revestimento azul",
                     "d209d2f0a56b807b88b57fde1329a43bebad866c2b01f6d75f8bac9e7efdb599", 82162)
+            }),
+        new("B0GKPZMCYZ", "dispenser-quadrado-1-5l-branco-b0gkpzmcyz", 36.00m, true,
+            "images/products/dispenser-quadrado-1-5l-branco-b0gkpzmcyz-ambiente-v2-1.webp",
+            new[]
+            {
+                new LifestyleFile("images/products/dispenser-quadrado-1-5l-branco-b0gkpzmcyz-ambiente-v2-1.webp",
+                    "Dispenser Flow 1,5L em bancada clara de lavanderia",
+                    "6ada1ac63eb3c9d994f0d779bdcd56d1917f3c0d1b9f18f6e52066602e56a742", 93262),
+                new LifestyleFile("images/products/dispenser-quadrado-1-5l-branco-b0gkpzmcyz-ambiente-v2-2.webp",
+                    "Dispenser Flow 1,5L em prateleira de madeira na lavanderia",
+                    "5277f27055ad0e54a5250e8bde5a7fecef2c5bb28bb7d8cabb3e0cf7dec10a0a", 110016),
+                new LifestyleFile("images/products/dispenser-quadrado-1-5l-branco-b0gkpzmcyz-ambiente-v2-3.webp",
+                    "Dispenser Flow 1,5L em bancada escura acima da máquina de lavar",
+                    "92e98def6dda81f667d591f9ed25df933097f89aaca05a07bcbdf2499005d1b2", 124880)
             }),
         new("B0GKQ4VVPQ", "organizador-parede-armario-branco-b0gkq4vvpq", 58.49m, true,
             "images/products/organizador-parede-armario-branco-b0gkq4vvpq-ambiente-v2-1.webp",

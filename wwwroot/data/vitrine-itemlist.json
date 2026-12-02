@@ -100,35 +100,6 @@
       "position": 4,
       "item": {
         "@type": "Product",
-        "name": "Ou Dispenser Quadrado 1,5L Branco Linha Flow",
-        "image": "https://www.materdomus.com.br/images/products/dispenser-quadrado-1-5l-branco-b0gkpzmcyz-ambiente-v2-1.webp",
-        "sku": "dispenser-quadrado-1-5l-branco-b0gkpzmcyz",
-        "url": "https://www.materdomus.com.br/produtos/dispenser-quadrado-1-5l-branco-b0gkpzmcyz",
-        "description": "Dispenser quadrado da Linha Flow com 1,5 litros e tampa branca. Corpo transparente para gestão visual da lavanderia; acomoda amaciante, sabão líquido e desinfetante.",
-        "category": "Lavanderia",
-        "asin": "B0GKPZMCYZ",
-        "brand": {
-          "@type": "Brand",
-          "name": "Ou",
-          "url": "https://ou.com.br/"
-        },
-        "offers": {
-          "@type": "Offer",
-          "priceCurrency": "BRL",
-          "price": "36.00",
-          "availability": "https://schema.org/InStock",
-          "url": "https://www.amazon.com.br/dp/B0GKPZMCYZ?m=A20TN3HCSY6KZV",
-          "seller": {
-            "@id": "https://www.materdomus.com.br/#organization"
-          }
-        }
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 5,
-      "item": {
-        "@type": "Product",
         "name": "Ou Borrifador Multiuso 500ml Bege Linha Flow",
         "image": "https://www.materdomus.com.br/images/products/borrifador-500ml-bege-b0czttshb7-ambiente-v2-1.webp",
         "sku": "borrifador-500ml-bege-b0czttshb7",
@@ -150,6 +121,31 @@
           "seller": {
             "@id": "https://www.materdomus.com.br/#organization"
           }
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "item": {
+        "@type": "Product",
+        "name": "Ou Dispenser Quadrado 1,5L Branco Linha Flow",
+        "image": "https://www.materdomus.com.br/images/products/dispenser-quadrado-1-5l-branco-b0gkpzmcyz-ambiente-v2-1.webp",
+        "sku": "dispenser-quadrado-1-5l-branco-b0gkpzmcyz",
+        "url": "https://www.materdomus.com.br/produtos/dispenser-quadrado-1-5l-branco-b0gkpzmcyz",
+        "description": "Dispenser quadrado da Linha Flow com 1,5 litros e tampa branca. Corpo transparente para gestão visual da lavanderia; acomoda amaciante, sabão líquido e desinfetante.",
+        "category": "Lavanderia",
+        "asin": "B0GKPZMCYZ",
+        "brand": {
+          "@type": "Brand",
+          "name": "Ou",
+          "url": "https://ou.com.br/"
+        },
+        "offers": {
+          "@type": "Offer",
+          "priceCurrency": "BRL",
+          "price": "36.00",
+          "availability": "https://schema.org/OutOfStock"
         }
       }
     },
