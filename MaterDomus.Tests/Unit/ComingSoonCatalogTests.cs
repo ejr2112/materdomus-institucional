@@ -87,12 +87,13 @@ public class ComingSoonCatalogTests
     };
 
     /// <summary>
-    /// ASINs com FBA Available = 0 no Seller Central BR em 2026-12-02 (~15:55 BRT).
-    /// Continuam Em breve. B0GKPZMCYZ voltou a este grupo nessa leitura
-    /// (Available 0; on-hand 0, reserved 1, unfulfillable 1).
+    /// ASINs com FBA Available = 0 no Seller Central BR em 2026-12-08 (~09:57 BRT).
+    /// Continuam Em breve. B0CZTTVLWK entrou neste grupo nessa leitura
+    /// (Available 0; on-hand 0, reserved 13, inbound 0).
     /// </summary>
     private static readonly string[] UnavailableAsins =
     {
+        "B0CZTTVLWK",
         "B0GKPZMCYZ",
         "B0GKQ4VVPQ",
         "B0GKPQ99R8",
@@ -102,16 +103,15 @@ public class ComingSoonCatalogTests
     };
 
     /// <summary>
-    /// Listings com FBA Available &gt; 0 em 2026-12-02 (~15:55 BRT).
+    /// Listings com FBA Available &gt; 0 em 2026-12-08 (~09:57 BRT).
     /// O preço publicado em products.json não muda nesta sincronização.
-    /// B0GKPPS5YH (R$ 39,50), B0CZTTVLWK (R$ 18,20),
-    /// B0CZTTRFQR (R$ 19,90) e B0CZTTSHB7 (R$ 29,74).
-    /// B0GKPZMCYZ (R$ 36,00) permanece no JSON, agora Em breve.
+    /// B0GKPPS5YH (R$ 39,50, Available 38), B0CZTTRFQR (R$ 19,90, Available 48)
+    /// e B0CZTTSHB7 (R$ 29,74, Available 5).
+    /// B0CZTTVLWK (R$ 18,20) permanece no JSON, agora Em breve.
     /// </summary>
     private static readonly (string Asin, string Id, decimal Price)[] BuyableListings =
     {
         ("B0GKPPS5YH", "dispenser-flow-quadrado-branco-001", 39.50m),
-        ("B0CZTTVLWK", "rodo-multiuso-bege-b0czttvlwk", 18.20m),
         ("B0CZTTRFQR", "escova-limpeza-multiuso-bege-b0czttrfqr", 19.90m),
         ("B0CZTTSHB7", "borrifador-500ml-bege-b0czttshb7", 29.74m)
     };
@@ -150,7 +150,7 @@ public class ComingSoonCatalogTests
         var products = LoadCatalog();
         var available = products.Where(ProductHelpers.ShowAmazonCta).ToList();
 
-        Assert.Equal(4, available.Count);
+        Assert.Equal(3, available.Count);
         Assert.Equal(
             BuyableListings.Select(b => b.Id).OrderBy(id => id, StringComparer.Ordinal),
             available.Select(p => p.Id).OrderBy(id => id, StringComparer.Ordinal));
@@ -163,7 +163,7 @@ public class ComingSoonCatalogTests
             Assert.Equal(listing.Price, product.Price);
         }
 
-        Assert.Equal(9, products.Count(p => p.ComingSoon));
+        Assert.Equal(10, products.Count(p => p.ComingSoon));
         foreach (var comingSoon in products.Where(p => p.ComingSoon))
         {
             Assert.True(string.IsNullOrEmpty(comingSoon.AmazonUrl),
@@ -173,14 +173,21 @@ public class ComingSoonCatalogTests
     }
 
     [Fact]
-    public void Catalog_2026_12_02_LiberatesOnlyFbaAvailableListings()
+    public void Catalog_2026_12_08_LiberatesOnlyFbaAvailableListings()
     {
         var products = LoadCatalog();
 
-        var firstComingSoon = products.FindIndex(p => p.ComingSoon);
-        Assert.True(firstComingSoon > 0, "Itens Available devem vir antes dos Em breve no JSON.");
-        Assert.All(products.Take(firstComingSoon), p => Assert.False(p.ComingSoon));
-        Assert.All(products.Skip(firstComingSoon), p => Assert.True(p.ComingSoon));
+        // O array não é reordenado. PartitionByAvailability coloca
+        // ComingSoon == false primeiro e preserva a ordem relativa,
+        // então B0CZTTVLWK passa a ser o primeiro do grupo Em breve.
+        Assert.Equal("rodo-multiuso-bege-b0czttvlwk", products[1].Id);
+        Assert.True(products[1].ComingSoon);
+        Assert.Equal("", products[1].AmazonUrl);
+        Assert.Equal(18.20m, products[1].Price);
+
+        var (availablePartition, comingSoonPartition) = ProductHelpers.PartitionByAvailability(products);
+        Assert.Equal(BuyableListings.Select(b => b.Id).ToArray(), availablePartition.Select(p => p.Id).ToArray());
+        Assert.Equal("rodo-multiuso-bege-b0czttvlwk", comingSoonPartition[0].Id);
 
         foreach (var listing in BuyableListings)
         {

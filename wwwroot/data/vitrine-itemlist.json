@@ -58,11 +58,7 @@
           "@type": "Offer",
           "priceCurrency": "BRL",
           "price": "18.20",
-          "availability": "https://schema.org/InStock",
-          "url": "https://www.amazon.com.br/dp/B0CZTTVLWK?m=A20TN3HCSY6KZV",
-          "seller": {
-            "@id": "https://www.materdomus.com.br/#organization"
-          }
+          "availability": "https://schema.org/OutOfStock"
         }
       }
     },
