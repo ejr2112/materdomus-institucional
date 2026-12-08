@@ -34,7 +34,7 @@ public class LifestyleImagesCatalogTests
                     "Dispenser Flow 1L em bancada cinza com revestimento azul",
                     "dcf5119071c84e58d5739ce409609cfd6cd86139be3e01f639a6aeaef675c162", 113218)
             }),
-        new("B0CZTTVLWK", "rodo-multiuso-bege-b0czttvlwk", 18.20m, false,
+        new("B0CZTTVLWK", "rodo-multiuso-bege-b0czttvlwk", 18.20m, true,
             "images/products/rodo-multiuso-bege-b0czttvlwk-ambiente-v2-1.webp",
             new[]
             {
@@ -225,10 +225,15 @@ public class LifestyleImagesCatalogTests
             Expected.Select(item => item.Asin),
             withAsin.Select(row => row.GetProperty("asin").GetString()));
 
-        var firstComingSoon = rows.FindIndex(row => row.GetProperty("comingSoon").GetBoolean());
-        Assert.True(firstComingSoon > 0);
-        Assert.All(rows.Take(firstComingSoon), row => Assert.False(row.GetProperty("comingSoon").GetBoolean()));
-        Assert.All(rows.Skip(firstComingSoon), row => Assert.True(row.GetProperty("comingSoon").GetBoolean()));
+        // A sincronização de 08/12/2026 não reordena o array.
+        // B0CZTTVLWK fica entre compráveis; PartitionByAvailability separa na vitrine.
+        Assert.False(rows[0].GetProperty("comingSoon").GetBoolean());
+        Assert.True(rows[1].GetProperty("comingSoon").GetBoolean());
+        Assert.Equal("B0CZTTVLWK", rows[1].GetProperty("asin").GetString());
+        Assert.Equal("", rows[1].GetProperty("amazonUrl").GetString());
+        Assert.False(rows[2].GetProperty("comingSoon").GetBoolean());
+        Assert.False(rows[3].GetProperty("comingSoon").GetBoolean());
+        Assert.True(rows[4].GetProperty("comingSoon").GetBoolean());
 
         foreach (var expected in Expected)
         {
