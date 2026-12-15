@@ -104,16 +104,17 @@ public class ComingSoonCatalogTests
 
     /// <summary>
     /// Listings com FBA Available &gt; 0 em 2026-12-08 (~09:57 BRT).
-    /// O preço publicado em products.json não muda nesta sincronização.
-    /// B0GKPPS5YH (R$ 39,50, Available 38), B0CZTTRFQR (R$ 19,90, Available 48)
-    /// e B0CZTTSHB7 (R$ 29,74, Available 5).
-    /// B0CZTTVLWK (R$ 18,20) permanece no JSON, agora Em breve.
+    /// Preços publicados depois da leitura de 15/12/2026:
+    /// B0GKPPS5YH R$ 38,92 (decisão do dono; a página Amazon ainda mostrava R$ 39,50),
+    /// B0CZTTRFQR R$ 19,90 (página Amazon) e B0CZTTSHB7 R$ 24,49 (página Amazon,
+    /// acima do piso de R$ 23,72).
+    /// B0CZTTVLWK (R$ 18,20) permanece no JSON, Em breve.
     /// </summary>
     private static readonly (string Asin, string Id, decimal Price)[] BuyableListings =
     {
-        ("B0GKPPS5YH", "dispenser-flow-quadrado-branco-001", 39.50m),
+        ("B0GKPPS5YH", "dispenser-flow-quadrado-branco-001", 38.92m),
         ("B0CZTTRFQR", "escova-limpeza-multiuso-bege-b0czttrfqr", 19.90m),
-        ("B0CZTTSHB7", "borrifador-500ml-bege-b0czttshb7", 29.74m)
+        ("B0CZTTSHB7", "borrifador-500ml-bege-b0czttshb7", 24.49m)
     };
 
     private static string MerchantUrl(string asin) =>
@@ -274,10 +275,11 @@ public class ComingSoonCatalogTests
     }
 
     [Fact]
-    public void Catalog_InStockDispenser1LPriceMatchesAmazonOffer()
+    public void Catalog_Dispenser1L_UsesOwnerPriceFrom_2026_12_15()
     {
         var dispenser = LoadCatalog().Single(p => p.Id == "dispenser-flow-quadrado-branco-001");
-        Assert.Equal(39.50m, dispenser.Price);
+        // Decisão do dono em 15/12/2026. A página Amazon da MATER DOMUS ainda mostrava R$ 39,50.
+        Assert.Equal(38.92m, dispenser.Price);
     }
 
     [Fact]

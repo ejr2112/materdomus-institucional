@@ -66,8 +66,8 @@ public class ProductPageTests
         AssertDispenser(
             oneLiter.Html,
             title: "Ou Dispenser Quadrado 1L Branco Linha Flow",
-            priceLabel: "R$ 39,50",
-            priceAmount: "39.50",
+            priceLabel: "R$ 38,92",
+            priceAmount: "38.92",
             sku: "MD-OU-0001",
             asin: "B0GKPPS5YH",
             image: "images/products/dispenser-flow-quadrado-branco-001-ambiente-v2-1.webp",
@@ -129,12 +129,12 @@ public class ProductPageTests
     {
         var page = PagesById()["borrifador-500ml-bege-b0czttshb7"];
         var html = page.Html;
-        // FBA Available 2 em 2026-11-23. Preço publicado permanece R$ 29,74.
+        // Página Amazon da MATER DOMUS em 15/12/2026: R$ 24,49, acima do piso de R$ 23,72.
         // O JSON não tem sku de Seller Central; a página usa o id e não inventa SKU.
         Assert.Contains("<h1>Ou Borrifador Multiuso 500ml Bege Linha Flow</h1>", html);
-        Assert.Contains("R$ 29,74", html);
-        Assert.Contains("data-price=\"29.74\"", html);
-        Assert.Contains("property=\"product:price:amount\" content=\"29.74\"", html);
+        Assert.Contains("R$ 24,49", html);
+        Assert.Contains("data-price=\"24.49\"", html);
+        Assert.Contains("property=\"product:price:amount\" content=\"24.49\"", html);
         Assert.Contains("ASIN: <strong>B0CZTTSHB7</strong>", html);
         Assert.DoesNotContain("SKU: <strong>", html);
         Assert.Contains("property=\"product:availability\" content=\"in stock\"", html);

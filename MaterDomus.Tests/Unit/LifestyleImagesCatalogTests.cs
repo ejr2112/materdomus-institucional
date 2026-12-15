@@ -20,7 +20,7 @@ public class LifestyleImagesCatalogTests
 
     private static readonly LifestyleExpectation[] Expected =
     {
-        new("B0GKPPS5YH", "dispenser-flow-quadrado-branco-001", 39.50m, false,
+        new("B0GKPPS5YH", "dispenser-flow-quadrado-branco-001", 38.92m, false,
             "images/products/dispenser-flow-quadrado-branco-001-ambiente-v2-1.webp",
             new[]
             {
@@ -62,7 +62,7 @@ public class LifestyleImagesCatalogTests
                     "Escova multiuso pendurada pelo laço em gancho na parede da cozinha",
                     "51d32983506b00e2cb9674f1d3a705ade603219ed8d14eda13d3e06f3f1c05cd", 83926)
             }),
-        new("B0CZTTSHB7", "borrifador-500ml-bege-b0czttshb7", 29.74m, false,
+        new("B0CZTTSHB7", "borrifador-500ml-bege-b0czttshb7", 24.49m, false,
             "images/products/borrifador-500ml-bege-b0czttshb7-ambiente-v2-1.webp",
             new[]
             {
