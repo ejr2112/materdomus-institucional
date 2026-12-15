@@ -34,7 +34,7 @@ public class LifestyleImagesCatalogTests
                     "Dispenser Flow 1L em bancada cinza com revestimento azul",
                     "dcf5119071c84e58d5739ce409609cfd6cd86139be3e01f639a6aeaef675c162", 113218)
             }),
-        new("B0CZTTVLWK", "rodo-multiuso-bege-b0czttvlwk", 18.20m, true,
+        new("B0CZTTVLWK", "rodo-multiuso-bege-b0czttvlwk", 18.20m, false,
             "images/products/rodo-multiuso-bege-b0czttvlwk-ambiente-v2-1.webp",
             new[]
             {
@@ -76,7 +76,7 @@ public class LifestyleImagesCatalogTests
                     "Borrifador Flow 500ml em bancada de banheiro com revestimento azul",
                     "d209d2f0a56b807b88b57fde1329a43bebad866c2b01f6d75f8bac9e7efdb599", 82162)
             }),
-        new("B0GKPZMCYZ", "dispenser-quadrado-1-5l-branco-b0gkpzmcyz", 36.00m, true,
+        new("B0GKPZMCYZ", "dispenser-quadrado-1-5l-branco-b0gkpzmcyz", 36.00m, false,
             "images/products/dispenser-quadrado-1-5l-branco-b0gkpzmcyz-ambiente-v2-1.webp",
             new[]
             {
@@ -225,15 +225,16 @@ public class LifestyleImagesCatalogTests
             Expected.Select(item => item.Asin),
             withAsin.Select(row => row.GetProperty("asin").GetString()));
 
-        // A sincronização de 08/12/2026 não reordena o array.
-        // B0CZTTVLWK fica entre compráveis; PartitionByAvailability separa na vitrine.
-        Assert.False(rows[0].GetProperty("comingSoon").GetBoolean());
-        Assert.True(rows[1].GetProperty("comingSoon").GetBoolean());
+        // Leitura FBA de 15/12/2026: os cinco primeiros são compráveis.
+        // A ordem relativa anterior se mantém; não há sort por ASIN.
+        var firstComingSoon = rows.FindIndex(row => row.GetProperty("comingSoon").GetBoolean());
+        Assert.Equal(5, firstComingSoon);
+        Assert.All(rows.Take(firstComingSoon), row => Assert.False(row.GetProperty("comingSoon").GetBoolean()));
+        Assert.All(rows.Skip(firstComingSoon), row => Assert.True(row.GetProperty("comingSoon").GetBoolean()));
         Assert.Equal("B0CZTTVLWK", rows[1].GetProperty("asin").GetString());
-        Assert.Equal("", rows[1].GetProperty("amazonUrl").GetString());
-        Assert.False(rows[2].GetProperty("comingSoon").GetBoolean());
-        Assert.False(rows[3].GetProperty("comingSoon").GetBoolean());
-        Assert.True(rows[4].GetProperty("comingSoon").GetBoolean());
+        Assert.Equal("https://www.amazon.com.br/dp/B0CZTTVLWK?m=A20TN3HCSY6KZV", rows[1].GetProperty("amazonUrl").GetString());
+        Assert.Equal("B0GKPZMCYZ", rows[4].GetProperty("asin").GetString());
+        Assert.Equal("https://www.amazon.com.br/dp/B0GKPZMCYZ?m=A20TN3HCSY6KZV", rows[4].GetProperty("amazonUrl").GetString());
 
         foreach (var expected in Expected)
         {
