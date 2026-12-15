@@ -21,7 +21,7 @@ Liberar **Comprar na Amazon** somente quando o listing está buyable
 | Ou Dispenser Quadrado 1L Branco Linha Flow | `B0GKPPS5YH` | MD-OU-0001 | FBA Available 26 | `comingSoon=false`, `amazonUrl` com `?m=A20TN3HCSY6KZV` |
 | Ou Rodo Multiuso Bege Linha Flow | `B0CZTTVLWK` | MD-OU-B0CZTTVLWK | FBA Available 2 | `comingSoon=false`, `amazonUrl` com `?m=A20TN3HCSY6KZV` |
 | Ou Escova de limpeza multiuso Bege Linha Flow | `B0CZTTRFQR` | MD-OU-96039000 | FBA Available 48 | `comingSoon=false`, `amazonUrl` com `?m=A20TN3HCSY6KZV` |
-| Ou Borrifador Multiuso 500ml Bege Linha Flow | `B0CZTTSHB7` | MD-OU-BFM600BGF | FBA Available 5 | `comingSoon=false`, `amazonUrl` com `?m=A20TN3HCSY6KZV`. Preço publicado permanece R$ 29,74 |
+| Ou Borrifador Multiuso 500ml Bege Linha Flow | `B0CZTTSHB7` | MD-OU-BFM600BGF | FBA Available 5 | `comingSoon=false`, `amazonUrl` com `?m=A20TN3HCSY6KZV`. Preço publicado em 15/12/2026: R$ 24,49 |
 | Ou Dispenser Quadrado 1,5L Branco Linha Flow | `B0GKPZMCYZ` | MD-OU-B0GKPZMCYZ | FBA Available 0 (on-hand 0, reserved 7, unfulfillable 1) | Em breve, `amazonUrl` vazia. Preço publicado permanece R$ 36,00 |
 | Ou Rodo Bege Linha Flow | `B0F8PWY3M5` | 6L-N5BY-LSRC | FBA Available 0 | Em breve, `amazonUrl` vazia |
 | Ou Pano para Chão de Microfibra Chumbo Linha Flow | `B0FXBN7SCB` | 2L-J74H-R1IC | FBA Available 0 | Em breve, `amazonUrl` vazia |
@@ -104,13 +104,37 @@ permanece.
 - `amazonUrl` preenchida fora do padrão canônico: o registro é descartado.
 - IDs duplicados: permanece o primeiro.
 
+## Preços em 15/12/2026
+
+Leitura das páginas `https://www.amazon.com.br/dp/{ASIN}?m=A20TN3HCSY6KZV`
+em 15/12/2026. Entra no site o preço da oferta vendida pela MATER DOMUS.
+Sem oferta em destaque, o preço publicado não muda.
+
+| Produto | Preço publicado |
+|---|---|
+| Dispenser 1L `B0GKPPS5YH` | R$ 38,92 — decisão do dono. A página ainda mostrava R$ 39,50 |
+| Borrifador 500ml `B0CZTTSHB7` | R$ 24,49 — página Amazon. O piso MAP é R$ 23,72; o valor lido fica acima |
+| Escova `B0CZTTRFQR` | R$ 19,90 — igual à página |
+| Rodo multiuso `B0CZTTVLWK` | R$ 18,20 — igual à página |
+| Dispenser 1,5L `B0GKPZMCYZ` | R$ 36,00 — igual à página |
+
+Piso de anúncio da Ou (Martiplast): Borrifador 500ml R$ 23,72 e Organizador de
+sacolas de parede R$ 49,22. Preço da Amazon abaixo do piso não entra no site.
+Nesta leitura o borrifador estava em R$ 24,49. O organizador de sacolas bege
+(`B0GKPQ99R8`) e o chumbo (sem ASIN) não tinham oferta da MATER DOMUS, então
+R$ 56,69 e R$ 69,99 permanecem.
+
+Sem oferta em destaque, preço inalterado: organizador de parede e armário
+(`B0GKQ4VVPQ`, R$ 58,49), rodo bege (`B0F8PWY3M5`, R$ 51,99), pano de chão
+(`B0FXBN7SCB`, R$ 19,79) e kit de panos (`B0G634V2NB`, R$ 18,69).
+
+Sem ASIN e fora da vitrine da loja: borrifador 350ml (R$ 24,99) e borrifador
+750ml (R$ 34,99) continuam com o preço de tabela da Ou.
+
 ## Preços de itens "Em breve"
 
-Os preços dos itens em reposição são **preços de referência da Ou** (fabricante),
-não preços vivos da Amazon. A sincronização de 2026-11-30 (~09:55 BRT) não altera
-preço. Os quatro listings buyable mantêm o valor já publicado em `products.json`:
-`B0GKPPS5YH` R$ 39,50, `B0CZTTVLWK` R$ 18,20, `B0CZTTRFQR` R$ 19,90
-e `B0CZTTSHB7` R$ 29,74.
+Itens sem oferta atual na Amazon mantêm o preço já publicado. A sincronização
+de estoque de 2026-11-30 (~09:55 BRT) não alterou preço. Os valores vigentes
+depois de 15/12/2026 estão na seção anterior.
 O dispenser 1,5L (`B0GKPZMCYZ`, R$ 36,00), o organizador branco (`B0GKQ4VVPQ`, R$ 58,49)
-e o organizador bege (`B0GKPQ99R8`, R$ 56,69) estão Em breve com FBA Available 0;
-o preço publicado não muda.
+e o organizador bege (`B0GKPQ99R8`, R$ 56,69) estão Em breve com FBA Available 0.

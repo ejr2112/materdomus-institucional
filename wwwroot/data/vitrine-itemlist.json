@@ -28,7 +28,7 @@
         "offers": {
           "@type": "Offer",
           "priceCurrency": "BRL",
-          "price": "39.50",
+          "price": "38.92",
           "availability": "https://schema.org/InStock",
           "url": "https://www.amazon.com.br/dp/B0GKPPS5YH?m=A20TN3HCSY6KZV",
           "seller": {
@@ -111,7 +111,7 @@
         "offers": {
           "@type": "Offer",
           "priceCurrency": "BRL",
-          "price": "29.74",
+          "price": "24.49",
           "availability": "https://schema.org/InStock",
           "url": "https://www.amazon.com.br/dp/B0CZTTSHB7?m=A20TN3HCSY6KZV",
           "seller": {
