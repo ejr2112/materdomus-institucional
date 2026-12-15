@@ -81,47 +81,49 @@ public class ProductPageTests
     }
 
     [Fact]
-    public void Dispenser15L_IsComingSoonAtPublishedPrice()
+    public void Dispenser15L_IsInStockAtPublishedPrice()
     {
         var page = PagesById()[Dispenser15L];
         var html = page.Html;
-        // FBA Available 0 em 2026-12-02 ~15:55 (on-hand 0, reserved 1, unfulfillable 1).
-        // Preço publicado permanece R$ 36,00. SKU de Seller Central permanece.
+        // FBA Available 1 em 2026-12-15 ~09:55. Preço publicado permanece R$ 36,00.
+        // SKU de Seller Central permanece.
         Assert.Contains("<h1>Ou Dispenser Quadrado 1,5L Branco Linha Flow</h1>", html);
         Assert.Contains("R$ 36,00", html);
         Assert.Contains("data-price=\"36.00\"", html);
         Assert.Contains("property=\"product:price:amount\" content=\"36.00\"", html);
         Assert.Contains("SKU: <strong>MD-OU-B0GKPZMCYZ</strong>", html);
         Assert.Contains("ASIN: <strong>B0GKPZMCYZ</strong>", html);
-        Assert.Contains("property=\"product:availability\" content=\"out of stock\"", html);
-        Assert.Contains("Disponibilidade: <strong>Em breve</strong>", html);
-        Assert.Contains("https://schema.org/OutOfStock", html);
+        Assert.Contains("property=\"product:availability\" content=\"in stock\"", html);
+        Assert.Contains("Disponibilidade: <strong>Em estoque</strong>", html);
+        Assert.Contains("https://schema.org/InStock", html);
+        Assert.Contains("href=\"https://www.amazon.com.br/dp/B0GKPZMCYZ?m=A20TN3HCSY6KZV\"", html);
+        Assert.Contains(">Comprar na Amazon</a>", html);
         Assert.Contains($"\"url\": \"{page.CanonicalUrl}\"", html);
-        Assert.DoesNotContain(">Comprar na Amazon</a>", html);
-        Assert.DoesNotContain("https://www.amazon.com.br/dp/", html);
-        Assert.DoesNotContain("https://schema.org/InStock", html);
+        Assert.DoesNotContain("https://schema.org/OutOfStock", html);
+        Assert.DoesNotContain("Disponibilidade: <strong>Em breve</strong>", html);
     }
 
     [Fact]
-    public void RodoMultiusoBege_IsComingSoonAtPublishedPrice()
+    public void RodoMultiusoBege_IsInStockAtPublishedPrice()
     {
         var page = PagesById()["rodo-multiuso-bege-b0czttvlwk"];
         var html = page.Html;
-        // FBA Available 0 em 2026-12-08 ~09:57 (on-hand 0, reserved 13, inbound 0).
-        // Preço publicado permanece R$ 18,20. O JSON não tem sku de Seller Central.
+        // FBA Available 1 em 2026-12-15 ~09:55. Preço publicado permanece R$ 18,20.
+        // O JSON não tem sku de Seller Central.
         Assert.Contains("<h1>Ou Rodo Multiuso Bege Linha Flow</h1>", html);
         Assert.Contains("R$ 18,20", html);
         Assert.Contains("data-price=\"18.20\"", html);
         Assert.Contains("property=\"product:price:amount\" content=\"18.20\"", html);
         Assert.Contains("ASIN: <strong>B0CZTTVLWK</strong>", html);
         Assert.DoesNotContain("SKU: <strong>", html);
-        Assert.Contains("property=\"product:availability\" content=\"out of stock\"", html);
-        Assert.Contains("Disponibilidade: <strong>Em breve</strong>", html);
-        Assert.Contains("https://schema.org/OutOfStock", html);
+        Assert.Contains("property=\"product:availability\" content=\"in stock\"", html);
+        Assert.Contains("Disponibilidade: <strong>Em estoque</strong>", html);
+        Assert.Contains("https://schema.org/InStock", html);
+        Assert.Contains("href=\"https://www.amazon.com.br/dp/B0CZTTVLWK?m=A20TN3HCSY6KZV\"", html);
+        Assert.Contains(">Comprar na Amazon</a>", html);
         Assert.Contains($"\"url\": \"{page.CanonicalUrl}\"", html);
-        Assert.DoesNotContain(">Comprar na Amazon</a>", html);
-        Assert.DoesNotContain("https://www.amazon.com.br/dp/", html);
-        Assert.DoesNotContain("https://schema.org/InStock", html);
+        Assert.DoesNotContain("https://schema.org/OutOfStock", html);
+        Assert.DoesNotContain("Disponibilidade: <strong>Em breve</strong>", html);
     }
 
     [Fact]
