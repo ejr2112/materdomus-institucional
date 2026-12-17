@@ -81,26 +81,25 @@ public class ProductPageTests
     }
 
     [Fact]
-    public void Dispenser15L_IsInStockAtPublishedPrice()
+    public void Dispenser15L_IsComingSoonAtPublishedPrice()
     {
         var page = PagesById()[Dispenser15L];
         var html = page.Html;
-        // FBA Available 1 em 2026-12-15 ~09:55. Preço publicado permanece R$ 36,00.
-        // SKU de Seller Central permanece.
+        // FBA Available 0 em 2026-12-17 ~09:47 (on-hand 0, inbound 0, oferta Out of stock).
+        // Preço publicado permanece R$ 36,00. SKU de Seller Central permanece.
         Assert.Contains("<h1>Ou Dispenser Quadrado 1,5L Branco Linha Flow</h1>", html);
         Assert.Contains("R$ 36,00", html);
         Assert.Contains("data-price=\"36.00\"", html);
         Assert.Contains("property=\"product:price:amount\" content=\"36.00\"", html);
         Assert.Contains("SKU: <strong>MD-OU-B0GKPZMCYZ</strong>", html);
         Assert.Contains("ASIN: <strong>B0GKPZMCYZ</strong>", html);
-        Assert.Contains("property=\"product:availability\" content=\"in stock\"", html);
-        Assert.Contains("Disponibilidade: <strong>Em estoque</strong>", html);
-        Assert.Contains("https://schema.org/InStock", html);
-        Assert.Contains("href=\"https://www.amazon.com.br/dp/B0GKPZMCYZ?m=A20TN3HCSY6KZV\"", html);
-        Assert.Contains(">Comprar na Amazon</a>", html);
+        Assert.Contains("property=\"product:availability\" content=\"out of stock\"", html);
+        Assert.Contains("Disponibilidade: <strong>Em breve</strong>", html);
+        Assert.Contains("https://schema.org/OutOfStock", html);
         Assert.Contains($"\"url\": \"{page.CanonicalUrl}\"", html);
-        Assert.DoesNotContain("https://schema.org/OutOfStock", html);
-        Assert.DoesNotContain("Disponibilidade: <strong>Em breve</strong>", html);
+        Assert.DoesNotContain(">Comprar na Amazon</a>", html);
+        Assert.DoesNotContain("https://www.amazon.com.br/dp/", html);
+        Assert.DoesNotContain("https://schema.org/InStock", html);
     }
 
     [Fact]
