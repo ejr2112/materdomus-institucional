@@ -76,7 +76,7 @@ public class LifestyleImagesCatalogTests
                     "Borrifador Flow 500ml em bancada de banheiro com revestimento azul",
                     "d209d2f0a56b807b88b57fde1329a43bebad866c2b01f6d75f8bac9e7efdb599", 82162)
             }),
-        new("B0GKPZMCYZ", "dispenser-quadrado-1-5l-branco-b0gkpzmcyz", 36.00m, false,
+        new("B0GKPZMCYZ", "dispenser-quadrado-1-5l-branco-b0gkpzmcyz", 36.00m, true,
             "images/products/dispenser-quadrado-1-5l-branco-b0gkpzmcyz-ambiente-v2-1.webp",
             new[]
             {
@@ -225,16 +225,17 @@ public class LifestyleImagesCatalogTests
             Expected.Select(item => item.Asin),
             withAsin.Select(row => row.GetProperty("asin").GetString()));
 
-        // Leitura FBA de 15/12/2026: os cinco primeiros são compráveis.
-        // A ordem relativa anterior se mantém; não há sort por ASIN.
+        // Leitura FBA de 17/12/2026: os quatro primeiros são compráveis.
+        // B0GKPZMCYZ abre o grupo Em breve; não há sort por ASIN.
         var firstComingSoon = rows.FindIndex(row => row.GetProperty("comingSoon").GetBoolean());
-        Assert.Equal(5, firstComingSoon);
+        Assert.Equal(4, firstComingSoon);
         Assert.All(rows.Take(firstComingSoon), row => Assert.False(row.GetProperty("comingSoon").GetBoolean()));
         Assert.All(rows.Skip(firstComingSoon), row => Assert.True(row.GetProperty("comingSoon").GetBoolean()));
         Assert.Equal("B0CZTTVLWK", rows[1].GetProperty("asin").GetString());
         Assert.Equal("https://www.amazon.com.br/dp/B0CZTTVLWK?m=A20TN3HCSY6KZV", rows[1].GetProperty("amazonUrl").GetString());
         Assert.Equal("B0GKPZMCYZ", rows[4].GetProperty("asin").GetString());
-        Assert.Equal("https://www.amazon.com.br/dp/B0GKPZMCYZ?m=A20TN3HCSY6KZV", rows[4].GetProperty("amazonUrl").GetString());
+        Assert.Equal("", rows[4].GetProperty("amazonUrl").GetString());
+        Assert.True(rows[4].GetProperty("comingSoon").GetBoolean());
 
         foreach (var expected in Expected)
         {
