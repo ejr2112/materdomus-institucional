@@ -34,20 +34,6 @@ public class LifestyleImagesCatalogTests
                     "Dispenser Flow 1L em bancada cinza com revestimento azul",
                     "dcf5119071c84e58d5739ce409609cfd6cd86139be3e01f639a6aeaef675c162", 113218)
             }),
-        new("B0CZTTVLWK", "rodo-multiuso-bege-b0czttvlwk", 18.20m, false,
-            "images/products/rodo-multiuso-bege-b0czttvlwk-ambiente-v2-1.webp",
-            new[]
-            {
-                new LifestyleFile("images/products/rodo-multiuso-bege-b0czttvlwk-ambiente-v2-1.webp",
-                    "Rodo multiuso pendurado pelo laço no box do banheiro",
-                    "ef9ba182aeff063870aa4b4634f32fcee502929131b7126c271031cb4a63dd2c", 149064),
-                new LifestyleFile("images/products/rodo-multiuso-bege-b0czttvlwk-ambiente-v2-2.webp",
-                    "Rodo multiuso apoiado no parapeito de pedra da janela",
-                    "482db7ecba269886860ffee052c573facbf71f9f23e1f123419c302f90942b55", 169766),
-                new LifestyleFile("images/products/rodo-multiuso-bege-b0czttvlwk-ambiente-v2-3.webp",
-                    "Rodo multiuso apoiado na bancada do banheiro",
-                    "dd1b9efabbe5c723a20e6f31c277d7bb733ee9f14a0cb9536b59deff7f0da945", 100012)
-            }),
         new("B0CZTTRFQR", "escova-limpeza-multiuso-bege-b0czttrfqr", 19.90m, false,
             "images/products/escova-limpeza-multiuso-bege-b0czttrfqr-ambiente-v2-1.webp",
             new[]
@@ -75,6 +61,20 @@ public class LifestyleImagesCatalogTests
                 new LifestyleFile("images/products/borrifador-500ml-bege-b0czttshb7-ambiente-v2-3.webp",
                     "Borrifador Flow 500ml em bancada de banheiro com revestimento azul",
                     "d209d2f0a56b807b88b57fde1329a43bebad866c2b01f6d75f8bac9e7efdb599", 82162)
+            }),
+        new("B0CZTTVLWK", "rodo-multiuso-bege-b0czttvlwk", 18.20m, true,
+            "images/products/rodo-multiuso-bege-b0czttvlwk-ambiente-v2-1.webp",
+            new[]
+            {
+                new LifestyleFile("images/products/rodo-multiuso-bege-b0czttvlwk-ambiente-v2-1.webp",
+                    "Rodo multiuso pendurado pelo laço no box do banheiro",
+                    "ef9ba182aeff063870aa4b4634f32fcee502929131b7126c271031cb4a63dd2c", 149064),
+                new LifestyleFile("images/products/rodo-multiuso-bege-b0czttvlwk-ambiente-v2-2.webp",
+                    "Rodo multiuso apoiado no parapeito de pedra da janela",
+                    "482db7ecba269886860ffee052c573facbf71f9f23e1f123419c302f90942b55", 169766),
+                new LifestyleFile("images/products/rodo-multiuso-bege-b0czttvlwk-ambiente-v2-3.webp",
+                    "Rodo multiuso apoiado na bancada do banheiro",
+                    "dd1b9efabbe5c723a20e6f31c277d7bb733ee9f14a0cb9536b59deff7f0da945", 100012)
             }),
         new("B0GKPZMCYZ", "dispenser-quadrado-1-5l-branco-b0gkpzmcyz", 36.00m, true,
             "images/products/dispenser-quadrado-1-5l-branco-b0gkpzmcyz-ambiente-v2-1.webp",
@@ -225,14 +225,17 @@ public class LifestyleImagesCatalogTests
             Expected.Select(item => item.Asin),
             withAsin.Select(row => row.GetProperty("asin").GetString()));
 
-        // Leitura FBA de 17/12/2026: os quatro primeiros são compráveis.
-        // B0GKPZMCYZ abre o grupo Em breve; não há sort por ASIN.
+        // Leitura FBA de 22/12/2026: os três primeiros são compráveis.
+        // B0CZTTVLWK abre o grupo Em breve; não há sort por ASIN.
         var firstComingSoon = rows.FindIndex(row => row.GetProperty("comingSoon").GetBoolean());
-        Assert.Equal(4, firstComingSoon);
+        Assert.Equal(3, firstComingSoon);
         Assert.All(rows.Take(firstComingSoon), row => Assert.False(row.GetProperty("comingSoon").GetBoolean()));
         Assert.All(rows.Skip(firstComingSoon), row => Assert.True(row.GetProperty("comingSoon").GetBoolean()));
-        Assert.Equal("B0CZTTVLWK", rows[1].GetProperty("asin").GetString());
-        Assert.Equal("https://www.amazon.com.br/dp/B0CZTTVLWK?m=A20TN3HCSY6KZV", rows[1].GetProperty("amazonUrl").GetString());
+        Assert.Equal("B0CZTTRFQR", rows[1].GetProperty("asin").GetString());
+        Assert.Equal("https://www.amazon.com.br/dp/B0CZTTRFQR?m=A20TN3HCSY6KZV", rows[1].GetProperty("amazonUrl").GetString());
+        Assert.Equal("B0CZTTVLWK", rows[3].GetProperty("asin").GetString());
+        Assert.Equal("", rows[3].GetProperty("amazonUrl").GetString());
+        Assert.True(rows[3].GetProperty("comingSoon").GetBoolean());
         Assert.Equal("B0GKPZMCYZ", rows[4].GetProperty("asin").GetString());
         Assert.Equal("", rows[4].GetProperty("amazonUrl").GetString());
         Assert.True(rows[4].GetProperty("comingSoon").GetBoolean());

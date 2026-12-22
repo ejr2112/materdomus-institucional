@@ -117,10 +117,10 @@ public class AvailableFirstListingTests
         Assert.Contains(catalog, p => p.ComingSoon);
         Assert.Contains(catalog, p => !p.ComingSoon);
 
-        // JSON publicado em 17/12/2026: 4 compráveis, depois 9 Em breve.
+        // JSON publicado em 22/12/2026: 3 compráveis, depois 10 Em breve.
         var firstComingSoon = catalog.FindIndex(p => p.ComingSoon);
-        Assert.Equal(4, catalog.Count(p => !p.ComingSoon));
-        Assert.Equal(9, catalog.Count(p => p.ComingSoon));
+        Assert.Equal(3, catalog.Count(p => !p.ComingSoon));
+        Assert.Equal(10, catalog.Count(p => p.ComingSoon));
         Assert.Equal(firstComingSoon, catalog.Count(p => !p.ComingSoon));
 
         var reversed = catalog.AsEnumerable().Reverse().ToList();
