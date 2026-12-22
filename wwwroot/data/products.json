@@ -26,31 +26,6 @@
     ]
   },
   {
-    "id": "rodo-multiuso-bege-b0czttvlwk",
-    "name": "Ou Rodo Multiuso Bege Linha Flow",
-    "description": "Rodo multiuso bege da Linha Flow com lâmina de silicone para superfícies, vidros e janelas. Cabo anatômico siliconado e gancho para armazenamento.",
-    "imageUrl": "images/products/rodo-multiuso-bege-b0czttvlwk-ambiente-v2-1.webp",
-    "category": "Limpeza",
-    "price": 18.20,
-    "amazonUrl": "https://www.amazon.com.br/dp/B0CZTTVLWK?m=A20TN3HCSY6KZV",
-    "asin": "B0CZTTVLWK",
-    "comingSoon": false,
-    "lifestyleImages": [
-      {
-        "url": "images/products/rodo-multiuso-bege-b0czttvlwk-ambiente-v2-1.webp",
-        "alt": "Rodo multiuso pendurado pelo laço no box do banheiro"
-      },
-      {
-        "url": "images/products/rodo-multiuso-bege-b0czttvlwk-ambiente-v2-2.webp",
-        "alt": "Rodo multiuso apoiado no parapeito de pedra da janela"
-      },
-      {
-        "url": "images/products/rodo-multiuso-bege-b0czttvlwk-ambiente-v2-3.webp",
-        "alt": "Rodo multiuso apoiado na bancada do banheiro"
-      }
-    ]
-  },
-  {
     "id": "escova-limpeza-multiuso-bege-b0czttrfqr",
     "name": "Ou Escova de limpeza multiuso Bege Linha Flow",
     "description": "Escova de limpeza multiuso bege da Linha Flow (não é escova de piso). Cerdas para cantos, louças e superfícies, com cabo anatômico e gancho.",
@@ -97,6 +72,31 @@
       {
         "url": "images/products/borrifador-500ml-bege-b0czttshb7-ambiente-v2-3.webp",
         "alt": "Borrifador Flow 500ml em bancada de banheiro com revestimento azul"
+      }
+    ]
+  },
+  {
+    "id": "rodo-multiuso-bege-b0czttvlwk",
+    "name": "Ou Rodo Multiuso Bege Linha Flow",
+    "description": "Rodo multiuso bege da Linha Flow com lâmina de silicone para superfícies, vidros e janelas. Cabo anatômico siliconado e gancho para armazenamento.",
+    "imageUrl": "images/products/rodo-multiuso-bege-b0czttvlwk-ambiente-v2-1.webp",
+    "category": "Limpeza",
+    "price": 18.20,
+    "amazonUrl": "",
+    "asin": "B0CZTTVLWK",
+    "comingSoon": true,
+    "lifestyleImages": [
+      {
+        "url": "images/products/rodo-multiuso-bege-b0czttvlwk-ambiente-v2-1.webp",
+        "alt": "Rodo multiuso pendurado pelo laço no box do banheiro"
+      },
+      {
+        "url": "images/products/rodo-multiuso-bege-b0czttvlwk-ambiente-v2-2.webp",
+        "alt": "Rodo multiuso apoiado no parapeito de pedra da janela"
+      },
+      {
+        "url": "images/products/rodo-multiuso-bege-b0czttvlwk-ambiente-v2-3.webp",
+        "alt": "Rodo multiuso apoiado na bancada do banheiro"
       }
     ]
   },

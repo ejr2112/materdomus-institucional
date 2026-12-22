@@ -103,26 +103,25 @@ public class ProductPageTests
     }
 
     [Fact]
-    public void RodoMultiusoBege_IsInStockAtPublishedPrice()
+    public void RodoMultiusoBege_IsComingSoonAtPublishedPrice()
     {
         var page = PagesById()["rodo-multiuso-bege-b0czttvlwk"];
         var html = page.Html;
-        // FBA Available 1 em 2026-12-15 ~09:55. Preço publicado permanece R$ 18,20.
-        // O JSON não tem sku de Seller Central.
+        // FBA Available 0 em 2026-12-22 (14 reservados, sem estoque vendável).
+        // Preço publicado permanece R$ 18,20. O JSON não tem sku de Seller Central.
         Assert.Contains("<h1>Ou Rodo Multiuso Bege Linha Flow</h1>", html);
         Assert.Contains("R$ 18,20", html);
         Assert.Contains("data-price=\"18.20\"", html);
         Assert.Contains("property=\"product:price:amount\" content=\"18.20\"", html);
         Assert.Contains("ASIN: <strong>B0CZTTVLWK</strong>", html);
         Assert.DoesNotContain("SKU: <strong>", html);
-        Assert.Contains("property=\"product:availability\" content=\"in stock\"", html);
-        Assert.Contains("Disponibilidade: <strong>Em estoque</strong>", html);
-        Assert.Contains("https://schema.org/InStock", html);
-        Assert.Contains("href=\"https://www.amazon.com.br/dp/B0CZTTVLWK?m=A20TN3HCSY6KZV\"", html);
-        Assert.Contains(">Comprar na Amazon</a>", html);
+        Assert.Contains("property=\"product:availability\" content=\"out of stock\"", html);
+        Assert.Contains("Disponibilidade: <strong>Em breve</strong>", html);
+        Assert.Contains("https://schema.org/OutOfStock", html);
         Assert.Contains($"\"url\": \"{page.CanonicalUrl}\"", html);
-        Assert.DoesNotContain("https://schema.org/OutOfStock", html);
-        Assert.DoesNotContain("Disponibilidade: <strong>Em breve</strong>", html);
+        Assert.DoesNotContain(">Comprar na Amazon</a>", html);
+        Assert.DoesNotContain("https://www.amazon.com.br/dp/", html);
+        Assert.DoesNotContain("https://schema.org/InStock", html);
     }
 
     [Fact]
