@@ -48,7 +48,7 @@ public class LifestyleImagesCatalogTests
                     "Escova multiuso pendurada pelo laço em gancho na parede da cozinha",
                     "51d32983506b00e2cb9674f1d3a705ade603219ed8d14eda13d3e06f3f1c05cd", 83926)
             }),
-        new("B0CZTTSHB7", "borrifador-500ml-bege-b0czttshb7", 24.49m, false,
+        new("B0CZTTSHB7", "borrifador-500ml-bege-b0czttshb7", 24.49m, true,
             "images/products/borrifador-500ml-bege-b0czttshb7-ambiente-v2-1.webp",
             new[]
             {
@@ -225,14 +225,17 @@ public class LifestyleImagesCatalogTests
             Expected.Select(item => item.Asin),
             withAsin.Select(row => row.GetProperty("asin").GetString()));
 
-        // Leitura FBA de 22/12/2026: os três primeiros são compráveis.
-        // B0CZTTVLWK abre o grupo Em breve; não há sort por ASIN.
+        // Leitura FBA de 29/12/2026: os dois primeiros são compráveis.
+        // B0CZTTSHB7 abre o grupo Em breve; não há sort por ASIN.
         var firstComingSoon = rows.FindIndex(row => row.GetProperty("comingSoon").GetBoolean());
-        Assert.Equal(3, firstComingSoon);
+        Assert.Equal(2, firstComingSoon);
         Assert.All(rows.Take(firstComingSoon), row => Assert.False(row.GetProperty("comingSoon").GetBoolean()));
         Assert.All(rows.Skip(firstComingSoon), row => Assert.True(row.GetProperty("comingSoon").GetBoolean()));
         Assert.Equal("B0CZTTRFQR", rows[1].GetProperty("asin").GetString());
         Assert.Equal("https://www.amazon.com.br/dp/B0CZTTRFQR?m=A20TN3HCSY6KZV", rows[1].GetProperty("amazonUrl").GetString());
+        Assert.Equal("B0CZTTSHB7", rows[2].GetProperty("asin").GetString());
+        Assert.Equal("", rows[2].GetProperty("amazonUrl").GetString());
+        Assert.True(rows[2].GetProperty("comingSoon").GetBoolean());
         Assert.Equal("B0CZTTVLWK", rows[3].GetProperty("asin").GetString());
         Assert.Equal("", rows[3].GetProperty("amazonUrl").GetString());
         Assert.True(rows[3].GetProperty("comingSoon").GetBoolean());

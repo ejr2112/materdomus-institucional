@@ -125,25 +125,25 @@ public class ProductPageTests
     }
 
     [Fact]
-    public void Borrifador500_IsInStockAtPublishedPrice()
+    public void Borrifador500_IsComingSoonAtPublishedPrice()
     {
         var page = PagesById()["borrifador-500ml-bege-b0czttshb7"];
         var html = page.Html;
-        // Página Amazon da MATER DOMUS em 15/12/2026: R$ 24,49, acima do piso de R$ 23,72.
-        // O JSON não tem sku de Seller Central; a página usa o id e não inventa SKU.
+        // FBA Available 0 em 2026-12-29 ~15:53 BRT (sem estoque vendável, só reservado).
+        // Preço publicado permanece R$ 24,49. O JSON não tem sku de Seller Central.
         Assert.Contains("<h1>Ou Borrifador Multiuso 500ml Bege Linha Flow</h1>", html);
         Assert.Contains("R$ 24,49", html);
         Assert.Contains("data-price=\"24.49\"", html);
         Assert.Contains("property=\"product:price:amount\" content=\"24.49\"", html);
         Assert.Contains("ASIN: <strong>B0CZTTSHB7</strong>", html);
         Assert.DoesNotContain("SKU: <strong>", html);
-        Assert.Contains("property=\"product:availability\" content=\"in stock\"", html);
-        Assert.Contains("Disponibilidade: <strong>Em estoque</strong>", html);
-        Assert.Contains("https://schema.org/InStock", html);
-        Assert.Contains("href=\"https://www.amazon.com.br/dp/B0CZTTSHB7?m=A20TN3HCSY6KZV\"", html);
-        Assert.Contains(">Comprar na Amazon</a>", html);
+        Assert.Contains("property=\"product:availability\" content=\"out of stock\"", html);
+        Assert.Contains("Disponibilidade: <strong>Em breve</strong>", html);
+        Assert.Contains("https://schema.org/OutOfStock", html);
         Assert.Contains($"\"url\": \"{page.CanonicalUrl}\"", html);
-        Assert.DoesNotContain("https://schema.org/OutOfStock", html);
+        Assert.DoesNotContain(">Comprar na Amazon</a>", html);
+        Assert.DoesNotContain("https://www.amazon.com.br/dp/", html);
+        Assert.DoesNotContain("https://schema.org/InStock", html);
     }
 
     [Fact]

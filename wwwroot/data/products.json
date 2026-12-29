@@ -57,9 +57,9 @@
     "imageUrl": "images/products/borrifador-500ml-bege-b0czttshb7-ambiente-v2-1.webp",
     "category": "Limpeza",
     "price": 24.49,
-    "amazonUrl": "https://www.amazon.com.br/dp/B0CZTTSHB7?m=A20TN3HCSY6KZV",
+    "amazonUrl": "",
     "asin": "B0CZTTSHB7",
-    "comingSoon": false,
+    "comingSoon": true,
     "lifestyleImages": [
       {
         "url": "images/products/borrifador-500ml-bege-b0czttshb7-ambiente-v2-1.webp",
