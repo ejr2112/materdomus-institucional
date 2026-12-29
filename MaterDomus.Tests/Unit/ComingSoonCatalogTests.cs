@@ -87,12 +87,13 @@ public class ComingSoonCatalogTests
     };
 
     /// <summary>
-    /// ASINs com FBA Available = 0 no Seller Central BR em 2026-12-22.
-    /// Continuam Em breve. B0CZTTVLWK voltou a este grupo nessa leitura
-    /// (Available 0, 14 reservados, sem estoque vendável).
+    /// ASINs com FBA Available = 0 no Seller Central BR em 2026-12-29 (~15:53 BRT).
+    /// Continuam Em breve. B0CZTTSHB7 voltou a este grupo nessa leitura
+    /// (Available 0; de manhã ainda havia 1 unidade, agora só reservado).
     /// </summary>
     private static readonly string[] UnavailableAsins =
     {
+        "B0CZTTSHB7",
         "B0CZTTVLWK",
         "B0GKPZMCYZ",
         "B0GKQ4VVPQ",
@@ -103,16 +104,16 @@ public class ComingSoonCatalogTests
     };
 
     /// <summary>
-    /// Listings com FBA Available &gt; 0 em 2026-12-22.
+    /// Listings com FBA Available &gt; 0 em 2026-12-29 (~15:53 BRT).
     /// Preços publicados em 15/12/2026 não mudam nesta sincronização:
-    /// B0GKPPS5YH R$ 38,92, B0CZTTRFQR R$ 19,90 e B0CZTTSHB7 R$ 24,49.
-    /// B0CZTTVLWK (R$ 18,20) e B0GKPZMCYZ (R$ 36,00) permanecem no JSON, Em breve.
+    /// B0GKPPS5YH R$ 38,92 (Available 33) e B0CZTTRFQR R$ 19,90 (Available 47).
+    /// B0CZTTSHB7 (R$ 24,49), B0CZTTVLWK (R$ 18,20) e B0GKPZMCYZ (R$ 36,00)
+    /// permanecem no JSON, Em breve.
     /// </summary>
     private static readonly (string Asin, string Id, decimal Price)[] BuyableListings =
     {
         ("B0GKPPS5YH", "dispenser-flow-quadrado-branco-001", 38.92m),
-        ("B0CZTTRFQR", "escova-limpeza-multiuso-bege-b0czttrfqr", 19.90m),
-        ("B0CZTTSHB7", "borrifador-500ml-bege-b0czttshb7", 24.49m)
+        ("B0CZTTRFQR", "escova-limpeza-multiuso-bege-b0czttrfqr", 19.90m)
     };
 
     private static string MerchantUrl(string asin) =>
@@ -149,7 +150,7 @@ public class ComingSoonCatalogTests
         var products = LoadCatalog();
         var available = products.Where(ProductHelpers.ShowAmazonCta).ToList();
 
-        Assert.Equal(3, available.Count);
+        Assert.Equal(2, available.Count);
         Assert.Equal(
             BuyableListings.Select(b => b.Id).OrderBy(id => id, StringComparer.Ordinal),
             available.Select(p => p.Id).OrderBy(id => id, StringComparer.Ordinal));
@@ -162,7 +163,7 @@ public class ComingSoonCatalogTests
             Assert.Equal(listing.Price, product.Price);
         }
 
-        Assert.Equal(10, products.Count(p => p.ComingSoon));
+        Assert.Equal(11, products.Count(p => p.ComingSoon));
         foreach (var comingSoon in products.Where(p => p.ComingSoon))
         {
             Assert.True(string.IsNullOrEmpty(comingSoon.AmazonUrl),
@@ -172,11 +173,11 @@ public class ComingSoonCatalogTests
     }
 
     [Fact]
-    public void Catalog_2026_12_22_LiberatesOnlyFbaAvailableListings()
+    public void Catalog_2026_12_29_LiberatesOnlyFbaAvailableListings()
     {
         var products = LoadCatalog();
 
-        // Compráveis ficam primeiro no JSON. B0CZTTVLWK passa para o início
+        // Compráveis ficam primeiro no JSON. B0CZTTSHB7 passa para o início
         // do grupo Em breve; a partição usa só comingSoon, sem ASIN.
         var firstComingSoon = products.FindIndex(p => p.ComingSoon);
         Assert.Equal(BuyableListings.Length, firstComingSoon);
@@ -187,6 +188,11 @@ public class ComingSoonCatalogTests
         Assert.False(products[1].ComingSoon);
         Assert.Equal(MerchantUrl("B0CZTTRFQR"), products[1].AmazonUrl);
         Assert.Equal(19.90m, products[1].Price);
+
+        Assert.Equal("borrifador-500ml-bege-b0czttshb7", products[2].Id);
+        Assert.True(products[2].ComingSoon);
+        Assert.Equal("", products[2].AmazonUrl);
+        Assert.Equal(24.49m, products[2].Price);
 
         Assert.Equal("rodo-multiuso-bege-b0czttvlwk", products[3].Id);
         Assert.True(products[3].ComingSoon);
@@ -200,8 +206,8 @@ public class ComingSoonCatalogTests
 
         var (availablePartition, comingSoonPartition) = ProductHelpers.PartitionByAvailability(products);
         Assert.Equal(BuyableListings.Select(b => b.Id).ToArray(), availablePartition.Select(p => p.Id).ToArray());
-        Assert.Equal("rodo-multiuso-bege-b0czttvlwk", comingSoonPartition[0].Id);
-        Assert.Equal(10, comingSoonPartition.Count);
+        Assert.Equal("borrifador-500ml-bege-b0czttshb7", comingSoonPartition[0].Id);
+        Assert.Equal(11, comingSoonPartition.Count);
         Assert.All(comingSoonPartition.TakeLast(3), p => Assert.True(string.IsNullOrEmpty(p.Asin)));
         Assert.All(comingSoonPartition.SkipLast(3), p => Assert.False(string.IsNullOrEmpty(p.Asin)));
 
